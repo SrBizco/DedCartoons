@@ -56,3 +56,63 @@ main {
 }
 
 .room-entry-gate[hidden] { display: none; }
+
+#web-video-dialog {
+  width: min(90vw, 900px);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #8c6b9e;
+  background: #111;
+  color: #fff;
+}
+
+#web-video-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+
+.web-video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+
+.web-video-header h2 { margin: 0; font: 600 1rem system-ui; }
+
+#web-video-close {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 1.7rem system-ui;
+  cursor: pointer;
+}
+
+#web-video-player {
+  display: block;
+  width: 100%;
+  max-height: 75dvh;
+  background: #000;
+}
+
+#web-video-dialog[data-video="shitty-guy"] {
+  width: min(90vw, 640px);
+}
+
+#web-video-dialog[data-video="shitty-guy"] .web-video-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  padding: 4px;
+  background: rgb(0 0 0 / 55%);
+}
+
+#web-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  color: #fff;
+  background: #111;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
