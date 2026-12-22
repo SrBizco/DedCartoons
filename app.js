@@ -23,10 +23,9 @@
   const player = document.querySelector('#web-video-player');
   const closeButton = document.querySelector('#web-video-close');
   const playButton = document.querySelector('#web-video-play');
-  const title = document.querySelector('#web-video-title');
   const videos = {
-    'mi-vampira': { title: 'Mi Vampira', source: './public/assets/mi-vampira.mp4', controls: true, loop: false },
-    'shitty-guy': { title: 'Shitty Guy', source: './public/assets/shitty-guy.mp4', controls: false, loop: true },
+    'mi-vampira': { title: 'Mi Vampira', source: './public/assets/mi-vampira.mp4', controls: true, autoClose: false },
+    'shitty-guy': { title: 'Shitty Guy', source: './public/assets/shitty-guy.mp4', controls: false, autoClose: true },
   };
 
   const playVideo = () => {
@@ -48,10 +47,9 @@
     if (!video) return;
 
     dialog.dataset.video = key;
-    title.textContent = video.title;
-    title.hidden = !video.controls;
+    dialog.setAttribute('aria-label', video.title);
     player.controls = video.controls;
-    player.loop = video.loop;
+    player.loop = false;
     player.src = video.source;
     dialog.showModal();
     playVideo();
@@ -60,6 +58,11 @@
   closeButton.addEventListener('click', () => dialog.close());
   playButton.addEventListener('click', playVideo);
   player.addEventListener('playing', () => { playButton.hidden = true; });
+  player.addEventListener('ended', () => {
+    if (dialog.open && player.ended && videos[dialog.dataset.video]?.autoClose) {
+      dialog.close();
+    }
+  });
 
   dialog.addEventListener('close', () => {
     player.pause();

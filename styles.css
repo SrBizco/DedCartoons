@@ -68,17 +68,13 @@ main {
 
 #web-video-dialog::backdrop { background: rgb(0 0 0 / 75%); }
 
-.web-video-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 14px;
-}
-
-.web-video-header h2 { margin: 0; font: 600 1rem system-ui; }
-
 #web-video-close {
-  background: transparent;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  padding: 4px 10px;
+  background: rgb(0 0 0 / 55%);
   border: 0;
   color: inherit;
   font: 1.7rem system-ui;
@@ -94,15 +90,6 @@ main {
 
 #web-video-dialog[data-video="shitty-guy"] {
   width: min(90vw, 640px);
-}
-
-#web-video-dialog[data-video="shitty-guy"] .web-video-header {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  padding: 4px;
-  background: rgb(0 0 0 / 55%);
 }
 
 #web-video-play {
